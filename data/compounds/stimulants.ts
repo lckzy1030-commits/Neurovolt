@@ -1,0 +1,253 @@
+import type { Compound } from "@/lib/types";
+
+export const STIMULANT_COMPOUNDS: Compound[] = [
+  {
+    slug: "modafinil",
+    name: "Modafinil",
+    aliases: ["Provigil", "Modalert", "eugeroic"],
+    category: "stimulant",
+    status: "clinical",
+    formula: "C15H15NO2S",
+    halfLife: "~12–15 h",
+    routes: ["Orale"],
+    reconstitution: "Comprimés. Racémique (R+S) vs armodafinil (R).",
+    summary:
+      "Eugéroïque : éveil, vigilance, narcolepsie / SAOS / travail posté en clinique. DAT faible, orexine / histamine / GABA indirects. Ce n’est pas une amphétamine, mais ce n’est pas du thé : céphalées, anxiété, interactions CYP3A4/2C19, et un usage « productivity » hors AMM massif sur les forums.",
+    mechanism:
+      "Inhibition DAT faible, hausse d’éveil (histamine, orexine), baisse GABA relative dans certaines régions. Profil unique vs MPH/amphétamine.",
+    mechanismDetail:
+      "Les étudiants et devs en parlent comme d’un « background process killer » : moins de sommeil de trop, plus de grip sur une tâche unique, parfois au prix d’une rigidité et d’une déshydratation. Armodafinil dure plus « clean » pour certains. Céphalée J1–J3 très classique. Ordonnance / statut selon pays — fiche éducative, pas un guide d’obtention.",
+    signaling: "DAT (faible) → DA extra-cellulaire corticale. Orexine / histamine tuberomamillaire. CYP3A4 inducteur faible à modéré (cliniquement pertinent vs contraceptifs).",
+    metabolism: "Amide hydrolysis, CYP3A4. Inducteur : ↓ AUC de certains substrats (dont éthinyl-estradiol — warning clinique).",
+    bioavailability: [{ route: "Orale", estimate: "~80 %+", note: "Bonne. Pic ~2 h." }],
+    receptors: [
+      { name: "DAT", family: "Transporteur DA", action: "Inhibition faible" },
+      { name: "Orexine / histamine (indirect)", family: "Éveil", action: "Up" },
+    ],
+    systems: ["dopamine", "adrenergic"],
+    brainRegions: [
+      { regionId: "pfc", effect: "Vigilance, focus soutenu", why: "DA corticale + éveil : le use-case étudiant." },
+      { regionId: "vta", effect: "Éveil, saillance tâche", why: "Plus subtil qu’un releaser." },
+      { regionId: "hypothalamus", effect: "Orexine / histaminergique", why: "Cœur eugéroïque." },
+    ],
+    protocols: [
+      { level: "beginner", context: "Clinique / première exposition", range: "50–100 mg", frequency: "Matin", notes: "Tester céphalée et sommeil. Cadre légal selon pays." },
+      { level: "intermediate", context: "Narcolepsie (réf clinique)", range: "100–200 mg", frequency: "Matin, parfois split", notes: "AMM selon indication." },
+      { level: "advanced", context: "Haut (souvent trop)", range: "300–400 mg", frequency: "1–2 prises", notes: "Plus d’anxiété, plus d’insomnie, peu de gain cognitif réel." },
+    ],
+    effects: [
+      { name: "Éveil", evidence: 5, note: "Indication." },
+      { name: "Attention (sujets fatigués)", evidence: 4, note: "Plus clair qu’en sujet parfaitement reposé." },
+      { name: "Humeur", evidence: 2, note: "Variable, parfois irritabilité." },
+    ],
+    sideEffects: ["Céphalée", "Anxiété", "Insomnie", "Nausée", "Rash rare (stop)"],
+    anecdotes: [
+      {
+        title: "L’eau, le cou, et le dimanche",
+        body: "Trinity Reddit : hydratation sinon casque de céphalée ; mâchoire serrée ; crash motivationnel le week-end si usage 5/7 bureau. Beaucoup cyclent 2–3 j/sem pour garder le signal.",
+      },
+      {
+        title: "Focus tunnel, créativité en otage",
+        body: "Développeurs : excellent pour finir un diff, médiocre pour brainstormer. Pattern opposé au « un café et je divague ».",
+      },
+    ],
+    onset: "45–120 min. Durée subjective 6–12 h.",
+    individualVariance: "CYP, anxiété de trait, dette de sommeil (il masque, il ne remplace pas).",
+    precautions: ["Rash / SJS rare", "HTA", "Psychose", "Contraception (induction)"],
+    interactions: ["CYP3A4 substrats", "Armodafinil (redondance)", "Caféine"],
+    contraindications: ["Hypersensibilité", "Grossesse (prudence / données)"],
+    stacks: [
+      { withSlug: "armodafinil", withName: "Armodafinil", why: "Énantiomère R — comparer durée, ne pas additionner." },
+      { withSlug: "l-tyrosine", withName: "L-Tyrosine", why: "Parfois empilé ; jitter." },
+    ],
+    sources: [{ title: "Minzenberg & Carter — modafinil neurochemical review" }],
+    tags: ["eugeroic", "dat", "clinical", "wakefulness"],
+    popularity: 94,
+    evidenceOverall: 5,
+  },
+  {
+    slug: "armodafinil",
+    name: "Armodafinil",
+    aliases: ["Nuvigil", "R-modafinil"],
+    category: "stimulant",
+    status: "clinical",
+    formula: "C15H15NO2S",
+    halfLife: "~15 h (exposition R plus longue que le racémique à dose mg-équivalente tardive)",
+    routes: ["Orale"],
+    reconstitution: "Comprimés cliniques.",
+    summary:
+      "Énantiomère R du modafinil. Souvent décrit comme plus lisse, plus long, un peu plus « mental » à dose plus basse (150 mg vs 200). Même classe de précautions CYP et céphalées.",
+    mechanism: "Identique au modafinil, PK différente (moins de chute tardive du S).",
+    mechanismDetail:
+      "Les switchers forum : « 150 Nuvigil = 200 Provigil avec moins de mur à 16 h ». D’autres ne sentent aucune différence. Céphalée parfois pire en titration. Même warning contraceptifs.",
+    signaling: "Comme modafinil.",
+    metabolism: "CYP3A4, même famille d’interactions.",
+    bioavailability: [{ route: "Orale", estimate: "Haute", note: "Pic un peu plus tardif parfois." }],
+    receptors: [
+      { name: "DAT", family: "Transporteur DA", action: "Inhibition faible" },
+      { name: "Orexine / histamine (indirect)", family: "Éveil", action: "Up" },
+    ],
+    systems: ["dopamine", "adrenergic"],
+    brainRegions: [
+      { regionId: "pfc", effect: "Vigilance", why: "Même logique eugéroïque." },
+      { regionId: "hypothalamus", effect: "Éveil", why: "Orexine / histamine." },
+      { regionId: "vta", effect: "Saillance", why: "DAT faible." },
+    ],
+    protocols: [
+      { level: "beginner", context: "Première prise", range: "50–75 mg", frequency: "Matin", notes: "Plus potent au mg que le racémique ressenti." },
+      { level: "intermediate", context: "Clinique", range: "150 mg", frequency: "Matin", notes: "Dose Nuvigil fréquente." },
+      { level: "advanced", context: "Haut", range: "250 mg", frequency: "Matin", notes: "Insomnie." },
+    ],
+    effects: [
+      { name: "Éveil", evidence: 5, note: "AMM." },
+      { name: "Durée tardive vs racémique", evidence: 3, note: "PK + rapports." },
+    ],
+    sideEffects: ["Céphalée", "Anxiété", "Insomnie", "Nausée"],
+    anecdotes: [
+      {
+        title: "Moins de yo-yo, plus de soirée gâchée si pris à 10 h",
+        body: "Le R traîne. Les gens qui dînent tard et veulent dormir à 23 h apprennent à doser à 7 h ou à revenir au racémique.",
+      },
+    ],
+    onset: "1–2 h.",
+    individualVariance: "Comme moda, un peu plus de durée.",
+    precautions: ["Identiques au modafinil"],
+    interactions: ["CYP3A4", "Modafinil (redondance)"],
+    contraindications: ["Hypersensibilité"],
+    stacks: [{ withSlug: "modafinil", withName: "Modafinil", why: "Choisir l’un, pas les deux." }],
+    sources: [{ title: "Darwish et al. — armodafinil PK" }],
+    tags: ["eugeroic", "clinical", "r-enantiomer"],
+    popularity: 83,
+    evidenceOverall: 5,
+  },
+  {
+    slug: "lisdexamfetamine",
+    name: "Lisdexamfétamine",
+    aliases: ["Vyvanse", "Elvanse", "LDX"],
+    category: "stimulant",
+    status: "clinical",
+    formula: "C15H25N3O",
+    halfLife: "Prodrug ; dextroamphétamine ~10–12 h d’effet clinique typique",
+    routes: ["Orale"],
+    reconstitution: "Gélules cliniques. Conversion hématique (hydrolyse) en d-amphétamine + lysine.",
+    summary:
+      "Prodrug de dextroamphétamine, AMM TDAH / binge eating (selon pays). Courbe plus lisse que mélange amphétaminique immédiat. Substance contrôlée. Fiche éducative : downregulation DA, appétit, sommeil, et le mythe du « smart drug » chez le non-TDAH.",
+    mechanism:
+      "d-Amphétamine : VMAT2 / TAAR1, efflux DA/NA, inhibition réuptake. Lisdex = délai et aplatissement du Cmax vs d-amphétamine brute.",
+    mechanismDetail:
+      "Chez le TDAH diagnostiqué, la littérature montre des bénéfices fonctionnels. Chez le « looksmax / hustle » hors indication, les forums racontent de la productivité puis de l’anhedonie, bruxisme, et un week-end plat. La lisdex n’est pas plus « safe » qu’une amphétamine : elle est plus prévisible. Redose compulsive moins facile qu’une IR — c’est le design.",
+    signaling: "TAAR1, phosphorylation DAT, ↑ DA/NA synaptique massif vs moda.",
+    metabolism: "Hydrolyse rate-limited dans le sang → d-amphétamine. CYP2D6 ensuite (amphétamine).",
+    bioavailability: [{ route: "Orale", estimate: "Conversion quasi complète en d-amph", note: "Pas de shortcut IN/IV utile — intérêt de sécurité relative." }],
+    receptors: [
+      { name: "DAT / NET / VMAT2", family: "Monoamine", action: "Releaser / inhibiteur" },
+      { name: "TAAR1", family: "GPCR", action: "Agoniste (amphétamine)" },
+    ],
+    systems: ["dopamine", "adrenergic"],
+    brainRegions: [
+      { regionId: "striatum", effect: "Go, charge motrice / motivation", why: "DA nigrostriée / mésolimbique." },
+      { regionId: "pfc", effect: "Attention TDAH", why: "Optimum inversé : trop = stéréotypies mentales." },
+      { regionId: "nacc", effect: "Saillance, abus potentiel", why: "Wanting." },
+      { regionId: "vta", effect: "Relargage", why: "Cœur amphétaminique." },
+    ],
+    protocols: [
+      { level: "beginner", context: "TDAH clinique — titration", range: "20–30 mg", frequency: "Matin", notes: "Uniquement prescrit. Petit-déj protéiné." },
+      { level: "intermediate", context: "Fourchette adulte fréquente", range: "30–50 mg", frequency: "Matin", notes: "Suivi TA, poids, sommeil." },
+      { level: "advanced", context: "Haut AMM", range: "50–70 mg", frequency: "Matin", notes: "Plafond selon pays. Plus ≠ mieux cognitif." },
+    ],
+    effects: [
+      { name: "Symptômes TDAH", evidence: 5, note: "Essais." },
+      { name: "Binge eating (indication selon pays)", evidence: 4, note: "AMM sélective." },
+      { name: "Cognition « healthy »", evidence: 2, note: "Surestimée hors TDAH." },
+    ],
+    sideEffects: ["Anorexie", "Insomnie", "Tachycardie", "Anxiété", "Dysphorie de fin de dose", "Bruxisme"],
+    anecdotes: [
+      {
+        title: "Les 6 premières heures vs le dimanche",
+        body: "Logs TDAH : enfin le cortex. Logs hors AMM : super semaine, anhedonie et porn/food rebound le week-end. Downregulation / sommeil / calories mélangés.",
+      },
+      {
+        title: "L’eau, le sel, le repas oublié",
+        body: "Céphalée + irritabilité = souvent un humain à 800 kcal et 900 ml d’eau. Pas « la molécule qui a cassé ».",
+      },
+    ],
+    onset: "90–150 min. Durée 8–12 h typique.",
+    individualVariance: "TDAH vs non, CYP2D6, acidité urinaire (clairance amphétamine).",
+    precautions: ["Cardiaque", "Psychose", "Abus / diversion", "Croissance ado"],
+    interactions: ["IMAO", "ISRS (serotonine, mineur vs MDMA)", "Alcalinisants urinaires"],
+    contraindications: ["IMAO", "Glaucome à angle fermé (classe)", "Cardiopathie symptomatique", "Hypersensibilité"],
+    stacks: [
+      { withSlug: "methylphenidate", withName: "Méthylphénidate", why: "Autre bras TDAH — on choisit, on n’additionne pas sans clinicien." },
+      { withSlug: "memantine", withName: "Mémantine", why: "Folklore « reset NMDA » — faible preuve." },
+    ],
+    sources: [{ title: "Biederman / Coghill — LDX ADHD trials" }],
+    tags: ["adhd", "amphetamine-prodrug", "controlled", "clinical"],
+    popularity: 90,
+    evidenceOverall: 5,
+  },
+  {
+    slug: "methylphenidate",
+    name: "Méthylphénidate",
+    aliases: ["Ritalin", "Concerta", "Biphentin", "MPH"],
+    category: "stimulant",
+    status: "clinical",
+    formula: "C14H19NO2",
+    halfLife: "IR ~2–3 h ; LP selon galénique (Concerta OROS ~8–12 h d’effet)",
+    routes: ["Orale"],
+    reconstitution: "IR vs LP : cinétiques incomparables. Substance contrôlée.",
+    summary:
+      "Inhibiteur DAT/NET, pas un releaser amphétaminique. AMM TDAH. IR = pics et redoses ; LP = journée. Hors indication « étude », les forums décrivent un focus collé puis une descente sociale. Éducatif, pas un protocole d’obtention.",
+    mechanism: "Bloc DAT/NET → DA/NA synaptique ↑. Moins de TAAR1/VMAT2 que l’amphétamine.",
+    mechanismDetail:
+      "Beaucoup de TDAH tolèrent mieux MPH que LDX (ou l’inverse) — c’est du phénotype, pas une hiérarchie morale. Concerta a un folklore de « ghosting » l’après-midi. IR 10 mg à la bibliothèque : classique étudiant, classique crash 16 h, classique insomnie si redose.",
+    signaling: "DAT/NET occupancy. PFC D1 : courbe en U inversé.",
+    metabolism: "CES1 (désestérification) → acide ritalinique inactif. Peu CYP2D6 vs amphétamine.",
+    bioavailability: [
+      { route: "IR orale", estimate: "~20–30 % (premier passage)", note: "Pic net." },
+      { route: "LP OROS", estimate: "Étalée", note: "Ne pas écraser Concerta." },
+    ],
+    receptors: [
+      { name: "DAT", family: "Transporteur", action: "Inhibition" },
+      { name: "NET", family: "Transporteur", action: "Inhibition" },
+    ],
+    systems: ["dopamine", "adrenergic"],
+    brainRegions: [
+      { regionId: "pfc", effect: "Attention TDAH", why: "Occupancy DAT corticale / NA." },
+      { regionId: "striatum", effect: "Drive, parfois tension", why: "Trop striatal = rumination motrice." },
+      { regionId: "nacc", effect: "Renforcement", why: "Abus possible surtout IR." },
+    ],
+    protocols: [
+      { level: "beginner", context: "TDAH IR clinique", range: "5–10 mg", frequency: "Matin, titration", notes: "Prescrit. TA, appétit." },
+      { level: "intermediate", context: "LP adulte", range: "18–36 mg Concerta-équivalent", frequency: "Matin", notes: "Galénique spécifique." },
+      { level: "advanced", context: "Haut selon pays", range: "54–72 mg OROS", frequency: "Matin", notes: "Plafonds. Suivi." },
+    ],
+    effects: [
+      { name: "Symptômes TDAH", evidence: 5, note: "Décennies d’essais." },
+      { name: "Éveil / étude hors TDAH", evidence: 2, note: "Effet réel, rapport bénéfice/risque médiocre." },
+    ],
+    sideEffects: ["Anorexie", "Insomnie", "Anxiété", "HTA", "Dysphorie de fin de dose"],
+    anecdotes: [
+      {
+        title: "IR : deux pics, une personnalité",
+        body: "Les utilisateurs IR décrivent un « quelqu’un d’autre à 11 h » et un « trou à 15 h ». Les LP lissent, parfois trop (zombifié).",
+      },
+      {
+        title: "Café + Ritalin = tremblement de slide",
+        body: "Conseil forum : couper la caféine le premier mois. Souvent ignoré, souvent regretté.",
+      },
+    ],
+    onset: "IR 20–40 min. LP selon forme.",
+    individualVariance: "CES1, anxiété, TDAH vs non.",
+    precautions: ["Cardiaque", "Tics", "Abus IR", "Croissance"],
+    interactions: ["IMAO", "Vasopresseurs", "Alcool (surtout certaines LP)"],
+    contraindications: ["IMAO", "Glaucome", "Cardiopathie symptomatique", "Hypersensibilité"],
+    stacks: [
+      { withSlug: "lisdexamfetamine", withName: "Lisdexamfétamine", why: "Alternative de classe, pas un combo." },
+      { withSlug: "modafinil", withName: "Modafinil", why: "Parfois relais éveil ; addition d’anxiété." },
+    ],
+    sources: [{ title: "Volkow — MPH DAT occupancy ; NICE ADHD guidelines" }],
+    tags: ["adhd", "dat", "clinical", "controlled"],
+    popularity: 91,
+    evidenceOverall: 5,
+  },
+];

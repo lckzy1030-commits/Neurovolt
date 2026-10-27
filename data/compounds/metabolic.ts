@@ -1,0 +1,183 @@
+import type { Compound } from "@/lib/types";
+
+export const METABOLIC_COMPOUNDS: Compound[] = [
+  {
+    slug: "semaglutide",
+    name: "Semaglutide",
+    aliases: ["Ozempic", "Wegovy", "Rybelsus"],
+    category: "incretin",
+    status: "clinical",
+    formula: "C187H291N45O59",
+    halfLife: "~7 jours",
+    routes: ["Sous-cutanée hebdomadaire", "Orale (Rybelsus, SNAC)"],
+    reconstitution: "Stylos commerciaux. Versions research : peptide lyophilisé ≠ stylo — titration identique en esprit, qualité non.",
+    summary:
+      "Agoniste GLP-1R longue durée. Gold standard clinique DT2 / obésité. Signal neuro : satiété, circuits de récompense, pistes addictions. Ce n’est pas un nootrope ; beaucoup décrivent pourtant un « quieter food noise » qui libère du bande passante mentale.",
+    mechanism:
+      "Agoniste GLP-1R : incrétine, ralenti gastrique, satiété hypothalamique, action sur VTA/NAc.",
+    mechanismDetail:
+      "GLP-1R : NTS, hypothalamus, VTA, NAc. Au-delà de la glycémie, baisse de saillance de certains reinforcers. Essais alcool / tabac émergents. Alzheimer/Parkinson : ouvert. Looksmaxing : perte de visage (« Ozempic face ») = déficit calorique + graisse faciale, pas une magie peptidique. Sarcopénie si protéines ignorées.",
+    signaling: "GLP-1R Gs-AMPc dans β-cellules et neurones. Ralenti gastrique vagal.",
+    metabolism: "Protéolyse, clivage. Demi-vie grâce à liaison albumine / acylation.",
+    bioavailability: [
+      { route: "SC hebdo", estimate: "Référence", note: "F% élevée pour un peptide acyle." },
+      { route: "Orale SNAC", estimate: "Faible, variable", note: "À jeun, règles strictes Rybelsus." },
+    ],
+    receptors: [{ name: "GLP-1R", family: "GPCR incrétine", action: "Agoniste" }],
+    systems: ["glp1", "dopamine"],
+    brainRegions: [
+      { regionId: "hypothalamus", effect: "Satiété POMC/AgRP", why: "Cœur de l’anorexigénie." },
+      { regionId: "nacc", effect: "Récompense alimentaire", why: "Moins de wanting food." },
+      { regionId: "vta", effect: "Saillance", why: "GLP-1R sur la voie méso-limbique." },
+      { regionId: "pfc", effect: "Contrôle des cravings", why: "Secondaire : moins de bruit = plus de contrôle ressenti." },
+    ],
+    protocols: [
+      { level: "beginner", context: "Wegovy / titration clinique", range: "0.25 mg", frequency: "Hebdo, 4 sem.", notes: "Ne pas improviser un saut de dose." },
+      { level: "intermediate", context: "Montée AMM", range: "0.5 → 1.0 → 1.7 mg", frequency: "Hebdo", notes: "GI = facteur limitant." },
+      { level: "advanced", context: "Dose obésité", range: "2.4 mg", frequency: "Hebdo", notes: "STEP. Research pens ≠ Wegovy." },
+    ],
+    effects: [
+      { name: "Perte de poids", evidence: 5, note: "STEP." },
+      { name: "HbA1c", evidence: 5, note: "SUSTAIN." },
+      { name: "Craving (exploratoire)", evidence: 3, note: "Émergent." },
+    ],
+    sideEffects: ["Nausée", "Constipation", "Vésicule", "Perte musculaire si déficit protéique", "Fatigue"],
+    anecdotes: [
+      {
+        title: "Le frigo devient muet",
+        body: "Description #1 : le dialogue interne nourriture s’éteint. Certains le vivent comme une paix ; d’autres comme une anhedonie (café, alcool, shopping). C’est le même circuit de saillance.",
+      },
+      {
+        title: "Semaine de titration = seau",
+        body: "Logs : sous-manger → malaise, cheveux, force. Les threads looksmaxxing apprennent (tard) les protéines et la muscu.",
+      },
+    ],
+    onset: "Appétit : jours. Poids : semaines. État d’équilibre : ~4–5 semaines.",
+    individualVariance: "GI, dose, et « food noise » de baseline.",
+    precautions: ["Boxed warning C-cell rongeurs", "Rétinopathie si drop glycémique", "Sarcopénie"],
+    interactions: ["Insuline / sulfonylurées (hypoglycémie)", "Retatrutide (ne pas empiler deux incrétines)"],
+    contraindications: ["MTC / MEN2", "Pancréatite (prudence)", "Grossesse"],
+    stacks: [
+      { withSlug: "retatrutide", withName: "Retatrutide", why: "Comparer, ne pas combiner." },
+      { withSlug: "cagrilintide", withName: "Cagrilintide", why: "Piste amylin + GLP-1 (CagriSema) — clinique, pas un DIY." },
+    ],
+    sources: [
+      { title: "Wilding et al. — STEP 1, NEJM", year: 2021 },
+      { title: "Drucker — GLP-1 and the CNS (review)" },
+    ],
+    tags: ["glp1", "clinical", "metabolic", "weekly"],
+    popularity: 96,
+    evidenceOverall: 5,
+  },
+  {
+    slug: "retatrutide",
+    name: "Retatrutide",
+    aliases: ["LY3437943", "Triple agonist GIP/GLP-1/Glucagon"],
+    category: "incretin",
+    status: "investigational",
+    formula: "Peptide acyle (Lilly)",
+    halfLife: "~6 jours (hebdomadaire)",
+    routes: ["Sous-cutanée hebdomadaire"],
+    reconstitution: "Formulation clinique stylo vs research : ne pas agiter, titration lente.",
+    summary:
+      "Tri-agoniste GIP / GLP-1 / glucagon. Perte de poids parmi les plus marquées en phase 2, GI + tachycardie légère, statut non commercial standard. Research pens ≠ Lilly.",
+    mechanism: "GIPR + GLP-1R + GCGR : satiété, dépense énergétique, flux hépatique.",
+    mechanismDetail:
+      "GLP-1 coupe l’appétit. GIP aide l’insuline et peut adoucir le GI. Glucagon : DEE et foie. Phase 2 NEJM : baisses de poids très marquées. Forums : « sema on steroids » — et plus de fatigue, plus de perte de maigre si on ne mange pas. Triple ≠ trois fois plus sûr.",
+    signaling: "Trois GPCR Gs (et profils tissulaires distincts). Foie (GCGR) + cerveau (GLP-1) + adipocyte/β-cell (GIP).",
+    metabolism: "Peptide acyle, protéolyse lente.",
+    bioavailability: [{ route: "SC hebdo", estimate: "Conçue clinique", note: "Research : inconnue lot à lot." }],
+    receptors: [
+      { name: "GLP-1R", family: "GPCR incrétine", action: "Agoniste" },
+      { name: "GIPR", family: "GPCR incrétine", action: "Agoniste" },
+      { name: "GCGR", family: "GPCR glucagon", action: "Agoniste" },
+    ],
+    systems: ["glp1"],
+    brainRegions: [
+      { regionId: "hypothalamus", effect: "Satiété", why: "Bras GLP-1 dominant sur l’appétit." },
+      { regionId: "nacc", effect: "Saillance alimentaire", why: "Comme sema, souvent plus fort subjectivement." },
+      { regionId: "pfc", effect: "Envies", why: "Secondaire." },
+    ],
+    protocols: [
+      { level: "beginner", context: "Phase 2 (titration)", range: "1 mg", frequency: "Hebdo", notes: "Lent. Research ≠ essai." },
+      { level: "intermediate", context: "Montée essai", range: "4–8 mg", frequency: "Hebdo", notes: "GI + pouls." },
+      { level: "advanced", context: "Haut essai", range: "8–12 mg", frequency: "Hebdo", notes: "Ne pas improviser hors suivi." },
+    ],
+    effects: [
+      { name: "Perte de poids", evidence: 4, note: "Phase 2 NEJM." },
+      { name: "Glycémie", evidence: 4, note: "Incrétine." },
+      { name: "Foie / stéatose", evidence: 3, note: "Signal glucagon + masse grasse." },
+    ],
+    sideEffects: ["Nausée", "Vomissements", "Tachycardie légère", "Perte de maigre si sous-alimentation"],
+    anecdotes: [
+      {
+        title: "Sema qui n’avait « plus rien fait » → reta qui écrase",
+        body: "Récit fréquent 2024–2026 sur les forums grey. Aussi : plus de gens qui « ne mangent plus assez » et cassent leur entraînement. Anecdote ≠ head-to-head personnel.",
+      },
+    ],
+    onset: "Appétit : 1–2 semaines. Poids : rapide vs sema dans les essais, individuel ailleurs.",
+    individualVariance: "GI et pouls.",
+    precautions: ["MTC/MEN2 classe GLP-1", "Pancréatite, vésicule", "Produit research"],
+    interactions: ["Autres incrétines (redondance dangereuse)", "Insuline"],
+    contraindications: ["MTC/MEN2", "Grossesse"],
+    stacks: [
+      { withSlug: "semaglutide", withName: "Semaglutide", why: "Comparer, ne pas empiler." },
+      { withSlug: "cagrilintide", withName: "Cagrilintide", why: "Autre bras satiété (amylin) — pas un sandwich maison." },
+    ],
+    sources: [{ title: "Jastreboff et al. — Retatrutide phase 2, NEJM", year: 2023 }],
+    tags: ["glp1", "gip", "glucagon", "metabolic", "weekly"],
+    popularity: 92,
+    evidenceOverall: 4,
+  },
+  {
+    slug: "cagrilintide",
+    name: "Cagrilintide",
+    aliases: ["AM833", "long-acting amylin analogue"],
+    category: "incretin",
+    status: "investigational",
+    formula: "Analogue amyline acylé (Novo)",
+    halfLife: "Longue (hebdomadaire en combo CagriSema)",
+    routes: ["Sous-cutanée"],
+    reconstitution: "Clinique en développement. Research grey : même mises en garde de qualité.",
+    summary:
+      "Analogue d’amyline longue durée. Satiété, ralenti gastrique, action area postrema / hypothalamus. En combo avec semaglutide (CagriSema) : soustraction de poids supplémentaire vs sema seul dans les essais. Seul, moins célèbre — et nausée réelle.",
+    mechanism: "Agoniste récepteurs amyline (AMY, calcitonin receptor complexes) → satiété, glucagon ↓, vidange gastrique ↓.",
+    mechanismDetail:
+      "L’amyline est le partenaire oublié de l’insuline. Cagrilintide industrialise ça. Forums : parfois utilisé en add-on grey sur un GLP-1 — GI brutal, titration non respectée. Ce n’est pas un fat-burner ; c’est un autre frein appétit.",
+    signaling: "AMY-R (CTR + RAMP) → AMPc, neurones satiété.",
+    metabolism: "Peptide longue action, protéolyse lente.",
+    bioavailability: [{ route: "SC", estimate: "Conçue clinique", note: "Grey : inconnue." }],
+    receptors: [{ name: "AMY-R / CTR", family: "GPCR amyline", action: "Agoniste" }],
+    systems: ["glp1"],
+    brainRegions: [
+      { regionId: "hypothalamus", effect: "Satiété", why: "Amyline y parle, via aussi AP/NTS." },
+      { regionId: "nacc", effect: "Food reward (indirect)", why: "Moins documenté que GLP-1, même phénotype « quieter »." },
+    ],
+    protocols: [
+      { level: "beginner", context: "Essais (titration)", range: "Basses doses hebdo", frequency: "Hebdomadaire", notes: "Suivre les papiers CagriSema, pas un discord." },
+      { level: "intermediate", context: "Combo clinique", range: "Selon bras CagriSema", frequency: "Hebdo", notes: "Pas un empilement DIY." },
+      { level: "advanced", context: "Haut essai", range: "Haut de titration", frequency: "Hebdo", notes: "GI limitant." },
+    ],
+    effects: [
+      { name: "Perte de poids (combo)", evidence: 4, note: "Essais CagriSema." },
+      { name: "Satiété", evidence: 3, note: "Classe amyline." },
+    ],
+    sideEffects: ["Nausée", "Vomissements", "Constipation"],
+    anecdotes: [
+      {
+        title: "GLP-1 plus un deuxième frein = estomac fermé à clé",
+        body: "Les logs grey qui ajoutent cagri trop vite racontent des semaines à vivre de protéines liquides. Ce n’est pas un flex.",
+      },
+    ],
+    onset: "Jours–semaines.",
+    individualVariance: "Sensibilité area postrema (nausée).",
+    precautions: ["Hypoglycémie si insuline", "GI", "Grey market"],
+    interactions: ["Semaglutide (synergie clinique étudiée — pas un licence de mixer des stylos inconnus)"],
+    contraindications: ["Grossesse", "Prudence gastroparesie"],
+    stacks: [{ withSlug: "semaglutide", withName: "Semaglutide", why: "CagriSema est un programme clinique, pas un cocktail forum." }],
+    sources: [{ title: "Enebo / Frias et al. — CagriSema development papers" }],
+    tags: ["amylin", "satiety", "investigational", "weekly"],
+    popularity: 81,
+    evidenceOverall: 3,
+  },
+];
