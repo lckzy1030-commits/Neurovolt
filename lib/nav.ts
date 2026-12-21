@@ -8,23 +8,18 @@ export type NavLink = {
 export const ARCHIVE_LINKS: NavLink[] = [
   { href: "/database", label: "Database", hint: "every compound in the vault" },
   { href: "/tree", label: "Compound Tree", hint: "families, esters, and branches" },
-  { href: "/stack", label: "Stacks", hint: "how pieces sit together" },
+  { href: "/stack", label: "Stacks", hint: "protocols grouped by goal and how hard they hit" },
   { href: "/cognition", label: "Cognition", hint: "nootropic stacks, and how good the evidence is" },
   { href: "/atlas", label: "Atlas", hint: "brain and body — click a pin, see the compounds" },
   { href: "/topics", label: "Topics", hint: "the notes, written up" },
   { href: "/ester-calculator", label: "Ester Converter", hint: "what the dose actually delivers" },
   { href: "/peptide-calculator", label: "Peptide Calculator", hint: "what to pull on the syringe" },
-  { href: "/refeed", label: "Refeed Calculator", hint: "un jour plus haut, macros comprises" },
-  { href: "/food-tracker", label: "Food Tracker", hint: "objectifs du jour, nourris par le refeed" },
-  { href: "/workout", label: "Entraînement", hint: "séance en cours, séries, repos, volume" },
-  { href: "/analyses", label: "Analyses", hint: "calories, macros, volume — chacun sa métrique" },
-  { href: "/profil", label: "Profil", hint: "abonnement, mascotte, historique réel" },
   { href: "/cycle-plotter", label: "Cycle Plotter", hint: "plot the run" },
   { href: "/frontload-calculator", label: "Front-load Calculator", hint: "get to steady state faster" },
+  { href: "/e2-calculator", label: "E2 Calculator", hint: "estradiol for a testosterone dose" },
   { href: "/interaction-checker", label: "Interaction Checker", hint: "see how pairs mix" },
   { href: "/compare", label: "Compare", hint: "two fiches, one screen" },
   { href: "/cognition/builder", label: "Stack builder", hint: "sandbox a job map against mix rules" },
-  { href: "/pricing", label: "Pro", hint: "7,99€ / mois — refeed, score, analytics" },
 ];
 
 export const FAMILY_LINKS: NavLink[] = [
@@ -69,28 +64,16 @@ export const RESOURCE_CARDS: {
     icon: "bolt",
   },
   {
+    href: "/e2-calculator",
+    title: "e2 calculator",
+    description: "estradiol for your testosterone dose.",
+    icon: "ester",
+  },
+  {
     href: "/peptide-calculator",
     title: "peptide calculator",
     description: "what to pull on the syringe.",
     icon: "syringe",
-  },
-  {
-    href: "/refeed",
-    title: "refeed",
-    description: "un jour plus haut. 2 calculs Free / semaine.",
-    icon: "bolt",
-  },
-  {
-    href: "/food-tracker",
-    title: "food tracker",
-    description: "les macros du jour. un refeed les réécrit.",
-    icon: "plot",
-  },
-  {
-    href: "/workout",
-    title: "entraînement",
-    description: "séance live. séries, repos, volume.",
-    icon: "bolt",
   },
   {
     href: "/cycle-plotter",
@@ -107,7 +90,7 @@ export const RESOURCE_CARDS: {
   {
     href: "/stack",
     title: "stacks",
-    description: "how pieces sit together.",
+    description: "protocols grouped by goal and load.",
     icon: "plot",
   },
   {

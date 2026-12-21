@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ARCHIVE_FAMILIES, COMPOUND_COUNT, compoundsInFamily, familyCounts, type ArchiveFamilyId } from "@/lib/archive";
 import { ARCHIVE_LINKS, FAMILY_LINKS, RECENT_ADDITIONS } from "@/lib/nav";
 import { COGNITION_STACKS } from "@/data/cognition";
-import { STACK_ITEMS } from "@/data/stack";
+import { PROTOCOL_STACKS } from "@/data/stacks";
 import { LEARN_ARTICLES } from "@/data/concepts";
 import { BrowseGlyph, type BrowseGlyphName } from "@/components/layout/BrowseGlyph";
 
@@ -18,17 +18,12 @@ const LINK_ICON: Record<string, BrowseGlyphName> = {
   "/topics": "book",
   "/ester-calculator": "ester",
   "/peptide-calculator": "syringe",
-  "/refeed": "bolt",
-  "/food-tracker": "plot",
-  "/workout": "bolt",
-  "/analyses": "plot",
-  "/profil": "family",
   "/cycle-plotter": "plot",
   "/frontload-calculator": "bolt",
+  "/e2-calculator": "ester",
   "/interaction-checker": "mix",
   "/compare": "mix",
   "/cognition/builder": "stack",
-  "/pricing": "bolt",
 };
 
 const FAMILY_ICON: Record<string, BrowseGlyphName> = {
@@ -48,7 +43,7 @@ export function BrowseMenu({ onNavigate }: { onNavigate: () => void }) {
   const extraCount: Record<string, number> = {
     "/database": COMPOUND_COUNT,
     "/tree": COMPOUND_COUNT,
-    "/stack": STACK_ITEMS.length,
+    "/stack": PROTOCOL_STACKS.length + COGNITION_STACKS.length,
     "/cognition": COGNITION_STACKS.length,
     "/topics": LEARN_ARTICLES.length,
   };

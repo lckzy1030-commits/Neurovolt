@@ -12,6 +12,7 @@ import { AUXILIARY_COMPOUNDS } from "./auxiliaries";
 import { COSMETIC_COMPOUNDS } from "./cosmetics";
 import { PEPTIDE_EXTRA_COMPOUNDS } from "./peptides-extra";
 import { MISSING_COMPOUNDS } from "./missing";
+import { STACK_ROSTER_COMPOUNDS } from "./stack-roster";
 import { enrichCompound } from "./enrich";
 import { deepen } from "./depth";
 
@@ -32,6 +33,7 @@ export const COMPOUNDS: Compound[] = [
   ...COSMETIC_COMPOUNDS,
   ...PEPTIDE_EXTRA_COMPOUNDS,
   ...MISSING_COMPOUNDS,
+  ...STACK_ROSTER_COMPOUNDS,
 ]
   .map(enrichCompound)
   .map(deepen)

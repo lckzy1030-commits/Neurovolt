@@ -179,18 +179,14 @@ export function primaryUse(c: Compound) {
 }
 
 export const RELATED_TOOLS = [
-  { href: "/food-tracker", title: "food tracker", hint: "objectifs du jour, nourris par le refeed." },
-  { href: "/workout", title: "entraînement", hint: "séance live. séries, repos, volume." },
-  { href: "/analyses", title: "analyses", hint: "chaque métrique, sans calories partout." },
-  { href: "/profil", title: "profil", hint: "plan Free ou Pro, mascotte, historique." },
   { href: "/cycle-plotter", title: "cycle plotter", hint: "chart blood levels across a cycle." },
   { href: "/frontload-calculator", title: "front-load calculator", hint: "reach a target dose faster." },
   { href: "/ester-calculator", title: "ester converter", hint: "convert between ester weights." },
+  { href: "/e2-calculator", title: "e2 calculator", hint: "estradiol for a testosterone dose." },
   { href: "/stack", title: "stacks", hint: "protocols built around a goal." },
   { href: "/cognition", title: "cognition", hint: "nootropic stacks and the evidence ladder." },
   { href: "/atlas", title: "atlas", hint: "brain and body — click a pin." },
   { href: "/peptide-calculator", title: "peptide calculator", hint: "what to pull on the syringe." },
-  { href: "/refeed", title: "refeed calculator", hint: "un jour plus haut, macros comprises." },
   { href: "/interaction-checker", title: "interaction checker", hint: "see how each pair mixes." },
   { href: "/compare", title: "compare", hint: "two fiches on one screen." },
   { href: "/cognition/builder", title: "stack builder", hint: "sandbox a job map." },

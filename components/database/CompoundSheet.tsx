@@ -4,6 +4,7 @@ import { DOSE_ORIGIN_LABEL, PROTOCOL_LABEL, SYSTEM_LABEL } from "@/lib/types";
 import { familyOf } from "@/lib/archive";
 import { BRAIN_REGIONS } from "@/data/brain-regions";
 import { stacksForCompound } from "@/data/cognition";
+import { protocolsForCompound } from "@/data/stacks";
 import { RelatedTools } from "@/components/layout/RelatedTools";
 import { FicheSignals } from "@/components/database/FicheSignals";
 import { T } from "@/components/i18n/LocaleRoot";
@@ -15,6 +16,7 @@ export function CompoundSheet({ compound }: { compound: Compound }) {
     .map((b) => ({ ...b, region: BRAIN_REGIONS.find((r) => r.id === b.regionId) }))
     .filter((b) => b.region);
   const stacks = stacksForCompound(compound.slug);
+  const protocols = protocolsForCompound(compound.slug);
 
   return (
     <article>
@@ -94,6 +96,24 @@ export function CompoundSheet({ compound }: { compound: Compound }) {
                   </p>
                   <p className="mt-1 text-[14px] text-zinc-100">{b.region?.name}</p>
                   <p className="mt-2 text-[12px] text-zinc-500">{b.why || b.effect}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {protocols.length ? (
+        <Section title="Protocol stacks">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {protocols.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/stack/${s.slug}`}
+                  className="block rounded-2xl border border-white/10 bg-[#101018] p-4 hover:border-white/20"
+                >
+                  <p className="text-[14px] text-zinc-100">{s.name}</p>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-zinc-500">{s.dek}</p>
                 </Link>
               </li>
             ))}
